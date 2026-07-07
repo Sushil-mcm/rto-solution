@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grad-start: #0ea5e9;   /* sky-500 */
+  --grad-mid:   #6366f1;   /* indigo-500 */
+  --grad-end:   #8b5cf6;   /* violet-500 */
+
+  --ink:        #0f172a;   /* slate-900, primary text */
+  --ink-2:      #334155;   /* slate-700, secondary text */
+  --ink-3:      #64748b;   /* slate-500, muted */
+  --line:       #e2e8f0;   /* slate-200, borders */
+  --line-2:     #f1f5f9;   /* slate-100, hairline */
+  --surface:    #ffffff;
+  --surface-2:  #f8fafc;   /* slate-50 */
+  --primary:    #0ea5e9;
+  /* Body gradient layers — overridden in .dark to swap to the dark canvas. */
+  --bg-grad:
+    radial-gradient(1100px 600px at 8% -10%,  rgba(14,165,233,0.16), transparent 60%),
+    radial-gradient(900px 700px at 92% 110%, rgba(139,92,246,0.14), transparent 60%),
+    radial-gradient(700px 500px at 50% 50%,  rgba(99,102,241,0.06), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+html, body, #root { min-height: 100%; }
+
+body {
+  font-family: 'Lexend', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+
+::selection { background: rgba(14,165,233,0.20); color: var(--ink); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@layer components {
+  /* === FORM CONTROLS ============================================== */
+  .input {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 11px 14px;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .input::placeholder { color: #94a3b8; }
+  .input:hover { border-color: #cbd5e1; }
+  .input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(14,165,233,0.15);
+  }
+  .input-mono { font-family: ui-monospace, monospace; font-size: 13px; padding: 9px 12px; }
+  .input-lg { padding: 14px 16px; font-size: 15px; }
+  textarea.input { font-family: inherit; line-height: 1.5; }
+
+  /* === BUTTONS ==================================================== */
+  .btn-teal {
+    position: relative;
+    background-image: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 55%, var(--grad-end) 110%);
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.25) inset,
+      0 8px 20px -8px rgba(14,165,233,0.55),
+      0 4px 12px -4px rgba(139,92,246,0.35);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .btn-teal:hover { filter: brightness(1.05); transform: translateY(-1px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.25) inset,
+      0 10px 28px -8px rgba(14,165,233,0.65),
+      0 6px 16px -4px rgba(139,92,246,0.45);
+  }
+  .btn-teal:active { transform: translateY(0); }
+  .btn-teal:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.4); transform: none; box-shadow: none; }
+
+  .btn-ghost {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 10px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .btn-ghost:hover { background: var(--surface-2); border-color: var(--ink-3); box-shadow: 0 2px 6px rgba(15,23,42,0.06); }
+  .btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-red {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white; padding: 8px 14px; border-radius: 8px; font-size: 13px;
+    cursor: pointer; border: none; font-weight: 500;
+    transition: filter .15s, transform .15s;
+    box-shadow: 0 4px 10px -4px rgba(185,28,28,0.4);
+  }
+  .btn-red:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  /* === PILLS / TAGS ============================================== */
+  .pill {
+    font-size: 11px; padding: 4px 11px; border-radius: 9999px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pill-teal {
+    background: rgba(14,165,233,0.10);
+    color: #0369a1;
+    border: 1px solid rgba(14,165,233,0.25);
+  }
+  .check { color: #0ea5e9; font-weight: bold; }
+
+  /* === CARDS ===================================================== */
+  .form-card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.7) inset,
+      0 1px 2px rgba(15,23,42,0.04),
+      0 10px 30px -16px rgba(15,23,42,0.10);
+  }
+  .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+  .field-help { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+  .field-required::after { content: " *"; color: #ef4444; }
+
+  .plan-card {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    position: relative; text-align: left;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.08);
+  }
+  .plan-card:hover { border-color: rgba(14,165,233,0.5); transform: translateY(-2px);
+    box-shadow: 0 12px 30px -12px rgba(14,165,233,0.25), 0 4px 14px rgba(15,23,42,0.06); }
+  .plan-card.selected { border-color: var(--primary); background: rgba(14,165,233,0.04);
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.12), 0 8px 20px -12px rgba(14,165,233,0.25); }
+  .plan-card.popular { border-color: var(--primary); }
+
+  .num-row {
+    padding: 14px 16px; border-bottom: 1px solid var(--line-2);
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .15s;
+  }
+  .num-row:hover { background: rgba(14,165,233,0.04); }
+
+  .voice-section-label {
+    font-size: 11px; font-weight: 700; color: var(--ink-3);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 10px 4px 6px;
+  }
+  .voice-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 10px; cursor: pointer;
+    transition: all 0.15s; border: 1px solid transparent;
+  }
+  .voice-row:hover { background: rgba(14,165,233,0.06); }
+  .voice-row.selected { background: rgba(14,165,233,0.08); border-color: rgba(14,165,233,0.4); }
+  .voice-row.selected .voice-name { color: #0369a1; }
+
+  /* === SIDE NAV ================================================= */
+  .dashboard-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;     /* always fill the viewport so the footer pins to the bottom */
+  }
+  @media (min-width: 1024px) {
+    .dashboard-shell { grid-template-columns: 240px 1fr; }
+  }
+  /* dashboard-main is a vertical flex column that fills the viewport.
+     The footer wrapper (always the last child) uses margin-top: auto to
+     get pushed to the very bottom — this is the canonical sticky-footer
+     pattern and is robust to whatever the page Component renders above. */
+  .dashboard-main {
+    padding: 20px 16px 0;     /* no bottom padding so the footer sits flush with the viewport edge */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  @media (min-width: 640px)  { .dashboard-main { padding: 24px 24px 0; } }
+  @media (min-width: 1024px) { .dashboard-main { padding: 32px 32px 0 32px; } }
+  /* Footer pinned to the bottom of the viewport on short pages; sits at
+     the natural end of content on tall pages. */
+  .dashboard-main > :last-child {
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 14px; border-radius: 10px;
+    background: #ffffff; border: 1px solid var(--line);
+    color: var(--ink); font-size: 14px; font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    cursor: pointer;
+  }
+  @media (min-width: 1024px) { .mobile-nav-toggle { display: none; } }
+
+  .mobile-nav-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,0.45);
+    backdrop-filter: blur(2px);
+    z-index: 49;
+  }
+  @media (min-width: 1024px) { .mobile-nav-backdrop { display: none; } }
+
+  .sidenav {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    border-right: 1px solid var(--line);
+    min-height: 100vh;
+    /* No top padding — the logo Link controls its own height so the
+       sidebar logo aligns with the dashboard's sticky top bar. */
+    padding: 0 0 12px 0;
+  }
+  /* Desktop: sticky sidebar — stays in view as the content panel scrolls.
+     Top: 0 because the dashboard route hides the global header (see Header.jsx). */
+  @media (min-width: 1024px) {
+    .sidenav {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+  }
+  /* Mobile: turn the sidenav into a sliding drawer */
+  @media (max-width: 1023px) {
+    .sidenav {
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      width: 84vw; max-width: 320px;
+      min-height: 100vh;
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform .25s ease;
+      box-shadow: 12px 0 40px -16px rgba(15,23,42,0.25);
+      overflow-y: auto;
+    }
+    .sidenav.is-open { transform: translateX(0); }
+  }
+  .sidenav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px; color: var(--ink-2); border-radius: 9px;
+    font-size: 14px; margin: 2px 12px; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, color .15s, border-color .15s;
+    position: relative;
+    font-weight: 500;
+  }
+  .sidenav a.active {
+    color: var(--ink);
+    background: linear-gradient(90deg, rgba(14,165,233,0.10), rgba(139,92,246,0.06));
+    border-color: rgba(14,165,233,0.25);
+    font-weight: 600;
+  }
+  .sidenav a.active::before {
+    content: '';
+    position: absolute; left: -12px; top: 8px; bottom: 8px;
+    width: 3px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--grad-start), var(--grad-end));
+  }
+  .sidenav a:hover:not(.active) { background: var(--surface-2); color: var(--ink); }
+  .sidenav-section {
+    font-size: 10px; text-transform: uppercase; color: #94a3b8;
+    padding: 18px 20px 8px; letter-spacing: 0.1em; font-weight: 700;
+  }
+
+  /* === TABLES =================================================== */
+  table { color: var(--ink); width: 100%; }
+  thead { color: var(--ink-3); }
+  thead th {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    text-align: left; padding: 12px 14px; font-weight: 700;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+  tbody td { padding: 14px 14px; font-size: 14px; }
+  tbody tr { border-top: 1px solid var(--line-2); }
+  tbody tr:hover { background: rgba(14,165,233,0.03); }
+
+  code {
+    background: rgba(14,165,233,0.08); padding: 1px 6px; border-radius: 4px;
+    color: #0369a1; font-size: 12px; font-family: ui-monospace, monospace;
+    border: 1px solid rgba(14,165,233,0.18);
+  }
+
+  .setting-row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start; padding: 12px 0; }
+  .setting-row + .setting-row { border-top: 1px solid var(--line-2); padding-top: 14px; margin-top: 6px; }
+
+  /* === GRADIENT UTILITIES ======================================= */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .gradient-border {
+    position: relative;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow:
+      0 1px 2px rgba(15,23,42,0.04),
+      0 14px 40px -20px rgba(99,102,241,0.18);
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* === HEADER NAV =============================================== */
+  .nav-link {
+    position: relative; display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 9999px; font-size: 13px; font-weight: 500;
+    color: var(--ink-2); cursor: pointer; transition: color .15s, background .15s;
+  }
+  .nav-link:hover { color: var(--ink); background: var(--surface-2); }
+  .nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-mid));
+    box-shadow: 0 4px 14px -4px rgba(14,165,233,0.5);
+  }
+
+  /* === AUTH SPLIT-PANEL ========================================= */
+  .auth-shell {
+    /* Was calc(100vh - 72px) to accommodate the global Header — now hidden
+       on /signin, so the auth shell fills the viewport directly. */
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .auth-shell { grid-template-columns: 1.05fr 1fr; }
+  }
+  .auth-brand {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    padding: 56px 56px;
+    background:
+      radial-gradient(900px 500px at 0% 0%, rgba(56,189,248,0.55), transparent 60%),
+      radial-gradient(800px 600px at 100% 100%, rgba(168,85,247,0.55), transparent 60%),
+      linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #8b5cf6 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .auth-brand::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(1200px 600px at 50% -10%, rgba(255,255,255,0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .auth-form-panel {
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(700px 400px at 100% 0%, rgba(14,165,233,0.08), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(139,92,246,0.06), transparent 60%),
+      #ffffff;
+    color: #0f172a;
+  }
+  @media (min-width: 640px) { .auth-form-panel { padding: 48px 32px; } }
+  @media (min-width: 1024px) { .auth-form-panel { padding: 56px 40px; } }
+  @media (max-width: 1023px) { .auth-brand { padding: 32px 24px; } }
+
+
+  /* === ANIMATIONS =============================================== */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up .35s ease-out both; }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(14,165,233,0.55); }
+    50%      { box-shadow: 0 0 0 6px rgba(14,165,233,0); }
+  }
+  .live-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--primary); animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+
+  /* === GENERIC UTILITIES ======================================== */
+  .divider { height: 1px; background: var(--line); }
+  .soft-card { background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+}

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/Voice-Agent-Portal/**)",
+      "Bash(sed -E 's/=\\(.+\\)/=***REDACTED***/' .env)",
+      "Bash(du -sh node_modules)",
+      "Bash(du -sh --exclude=node_modules --exclude=.git .)",
+      "Bash(rsync -a --exclude='.git' --exclude='dist' --exclude='nohup.out' /home/Voice-Agent-Portal/ /home/RTO-Solution/)",
+      "Bash(set -e)",
+      "Bash(ln -sf /etc/nginx/sites-available/rto-solution /etc/nginx/sites-enabled/rto-solution)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}  \\(%{size_download} bytes\\)\\\\n\" http://127.0.0.1:9083/)",
+      "Bash(curl -s http://127.0.0.1:9083/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}  %{content_type}\\\\n\" http://127.0.0.1:9083/assets/index-x1kFoHEB.js)",
+      "Bash(curl -s -o /dev/null -w \"GET /api/plans -> HTTP %{http_code}\\\\n\" http://127.0.0.1:9083/api/plans)",
+      "Bash(curl -s http://127.0.0.1:9083/api/plans)",
+      "Bash(curl -s -o /dev/null -w \"http://134.119.214.215:9083/ -> HTTP %{http_code}\\\\n\" --max-time 8 http://134.119.214.215:9083/)",
+      "Bash(ufw status *)",
+      "Bash(iptables -L INPUT -n)",
+      "Bash(node _seed_sushil.mjs)",
+      "Bash(echo \"--- exit: $? ---\")",
+      "Bash(node _config_sushil.mjs)",
+      "Bash(curl -s -X POST http://127.0.0.1:9083/api/signin -H 'Content-Type: application/json' -d '{\"email\":\"sushil@mcmbpo.com\",\"password\":\"43N6yALgVcHRH\"}' -o /dev/null -w 'POST /api/signin -> HTTP %{http_code}\\\\n')",
+      "Bash(curl -s -X POST http://127.0.0.1:9083/api/signin -H 'Content-Type: application/json' -d '{\"email\":\"sushil@mcmbpo.com\",\"password\":\"43N6yALgVcHRH\"}')",
+      "Bash(awk '/app\\\\.post\\\\\\(.\\\\/api\\\\/schedule-meeting/,/^}\\\\\\);/' server/index.js)",
+      "Bash(node _t.mjs)"
+    ]
+  }
+}

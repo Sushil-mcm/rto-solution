@@ -1,0 +1,311 @@
+# 9278.io — Pricing & Business Plan
+
+> **Last updated:** 2026-06-07
+> **Currency:** INR (₹). USD converted at **₹86 / $1**.
+> **Strategy:** Path B — *India-Competitive* (priced near Bolna, healthy margins).
+> **Status:** Cost figures are estimates — validate per-minute numbers against your
+> actual Deepgram / ElevenLabs / Telnyx / Plivo invoices before locking retail prices.
+
+---
+
+## 1. Cost Basis
+
+### 1.1 Variable cost per minute (≈ ₹4/min, standard stack)
+
+Standard stack = Deepgram STT + Gemini Flash LLM + Grok/Cartesia TTS + India inbound SIP.
+
+| Component | Cost / min |
+|---|---|
+| STT (Deepgram) | ₹0.40 |
+| LLM (Gemini Flash / text) | ₹0.20 |
+| TTS (Grok / Cartesia) | ₹1.75 |
+| Telephony (SIP inbound, India) | ₹0.45 |
+| LiveKit compute | ₹0.30 |
+| Buffer (silence / outbound / retries) | ₹0.90 |
+| **Total variable cost / min** | **≈ ₹4.00** |
+
+**Premium stack** (Gemini Live realtime + ElevenLabs TTS) ≈ **₹10–16/min** — sold only as a
+metered add-on, never bundled into the base rate.
+
+> ⚠️ Variable provider bills (STT + LLM + TTS + SIP) are **separate** from fixed costs and
+> **scale with minutes used**.
+
+### 1.2 Fixed monthly cost (≈ ₹15,183/mo)
+
+| Item | What you pay | Per month |
+|---|---|---|
+| Domain (Hostinger) | ₹5,940 / 12 mo | ₹495 |
+| VPS server (Hostinger) | ₹2,599 / mo | ₹2,599 |
+| Email service | ₹3,300 / 48 mo | ₹69 |
+| Vercel hosting | $20 / mo | ₹1,720 |
+| LiveKit | $100 / mo | ₹8,600 |
+| Bulk number plan — base fee | ₹1,700 / mo | ₹1,700 |
+| **Total fixed** | | **≈ ₹15,183/mo** |
+
+> ⚠️ **Action item:** LiveKit's $100 is ~57% of fixed cost. You self-host `livekit-server`
+> on your VPS — confirm whether this $100 is LiveKit Cloud (possibly removable → fixed cost
+> drops to ₹6,583) or a mandatory licensed-code fee.
+
+### 1.3 Phone number (DID) cost-sharing model
+
+| | Amount |
+|---|---|
+| Provider charges you (cost) | ₹500 / number / mo |
+| You offer to the customer | **₹400 / number / mo** |
+| Plan absorbs (subsidy) | ₹100 / number / mo |
+| **Net cost to you per number** | **₹100** |
+
+Plus the ₹1,700/mo bulk-account base fee (in fixed cost above). Each DID nets only **₹100**
+cost to you after recovering ₹400 from the customer.
+
+---
+
+## 2. The Plans (Path B — India-Competitive)
+
+| | 🎁 Free Trial | 🟢 Starter | 🔵 Growth | 🟣 Scale |
+|---|---|---|---|---|
+| **Monthly price** | ₹0 (14 days) | **₹1,999/mo** | **₹5,999/mo** | **₹19,999/mo** |
+| **Annual (20% off)** | — | ₹19,190/yr | ₹57,590/yr | ₹1,91,990/yr |
+| **Included minutes** | 100 | 250 | 800 | 3,000 |
+| **Effective rate** | free | ₹8.0/min | ₹7.5/min | ₹6.7/min |
+| **Overage per-min** | — | ₹10/min | ₹9/min | ₹8/min |
+| Phone numbers (DIDs) | shared | 1 | 3 | 15 |
+| Concurrent calls | 1 | 3 | 12 | 40 |
+| Agents | 1 | 2 | 10 | Unlimited |
+| Voice stack | Standard | Standard | Standard + premium voices | Realtime + premium |
+| Premium LLM (GPT-5/Claude) | — | +₹4/min | +₹4/min | included |
+| Number fee to customer | — | ₹400/number | ₹400/number | ₹400/number |
+| Support | Community | Email | Priority | Dedicated + SLA |
+
+*All prices exclusive of 18% GST. Number fees (₹400/number) are billed to the customer on top of plan price.*
+
+---
+
+## 3. Cost & Margin Tables
+
+### 3.1 Without margin (cut-to-cut cost)
+
+| Plan | Included min | Cost / min | Total cost / mo |
+|---|---|---|---|
+| 🟢 Starter | 250 | ₹4 | ₹1,000 |
+| 🔵 Growth | 800 | ₹4 | ₹3,200 |
+| 🟣 Scale | 3,000 | ₹4 | ₹12,000 |
+
+*Pure break-even — minutes only, no profit, excludes DIDs / GST / fixed overhead.*
+
+### 3.2 With margin (per-customer profit)
+
+Profit = Plan price − minutes cost (₹4/min) − net DID cost (₹100/number).
+
+| Plan | Plan price | Minutes cost | DIDs | Net DID cost | **Gross profit / customer** | Margin |
+|---|---|---|---|---|---|---|
+| 🟢 Starter | ₹1,999 | ₹1,000 | 1 | ₹100 | **₹899** | 45% |
+| 🔵 Growth | ₹5,999 | ₹3,200 | 3 | ₹300 | **₹2,499** | 42% |
+| 🟣 Scale | ₹19,999 | ₹12,000 | 15 | ₹1,500 | **₹6,499** | 32% |
+
+### 3.3 What the customer actually pays (plan + numbers)
+
+| Plan | Plan price | Number fees (₹400×n) | **Customer's total bill** |
+|---|---|---|---|
+| 🟢 Starter | ₹1,999 | ₹400 (1) | **₹2,399/mo** |
+| 🔵 Growth | ₹5,999 | ₹1,200 (3) | **₹7,199/mo** |
+| 🟣 Scale | ₹19,999 | ₹6,000 (15) | **₹25,999/mo** |
+
+### 3.4 Overage minutes (beyond included)
+
+| Plan | Overage / min | Cost / min | Profit per extra min | Margin |
+|---|---|---|---|---|
+| 🟢 Starter | ₹10 | ₹4 | ₹6 | 60% |
+| 🔵 Growth | ₹9 | ₹4 | ₹5 | 56% |
+| 🟣 Scale | ₹8 | ₹4 | ₹4 | 50% |
+
+---
+
+## 4. Business Economics
+
+### 4.1 Break-even (fixed ₹15,183/mo)
+
+> **Break-even = how many paying customers you need before the business stops losing money.**
+> Formula: `Fixed cost ÷ profit per customer = ₹15,183 ÷ profit each`.
+
+| If all customers are… | Profit each | Customers to break even |
+|---|---|---|
+| Starter | ₹899 | ~17 |
+| Growth | ₹2,499 | ~7 |
+| Scale | ₹6,499 | ~3 |
+
+**Worked example (Growth, ₹2,499 each):** 7 customers × ₹2,499 = ₹17,493 − ₹15,183 fixed =
+**+₹2,310 profit** → break-even passed at the 7th customer.
+
+### 4.2 Net profit / month (after ₹15,183 fixed)
+
+| Customers | Starter-only | Growth-only | Scale-only |
+|---|---|---|---|
+| 10 | −₹6,193 | +₹9,807 | +₹49,807 |
+| 20 | +₹2,797 | +₹34,797 | +₹1,14,797 |
+| 50 | +₹29,767 | +₹1,09,767 | +₹3,09,767 |
+
+*Formula: (customers × gross profit) − ₹15,183 fixed. Starter needs ~17 customers to break
+even — keep it as a trial-to-paid funnel; push customers toward Growth/Scale.*
+
+---
+
+## 5. Competitor Comparison
+
+### 5.1 Effective per-minute price (₹)
+
+| Platform | Region | Effective /min | Model |
+|---|---|---|---|
+| Smallest.ai | 🇮🇳 | ₹2.4–6 | TTS/agent, cheap |
+| Bolna | 🇮🇳 | ₹5.5 | All-inclusive (closest rival) |
+| Tabbly | 🇮🇳 | ₹6.8 | All-inclusive |
+| Qcall.ai | 🇮🇳 | ₹6–14 | +91 native |
+| ElevenLabs Agents | 🌐 | ₹7–10 + LLM | BYO-LLM |
+| Vodex.ai | 🌐 | ₹11 | Connected-only |
+| Bland AI | 🌐 | ₹9.5–12 | All-inclusive |
+| Retell AI | 🌐 | ₹9.5–13 | + concurrency fee |
+| Vapi | 🌐 | ₹6–26 | BYOK |
+| Synthflow | 🌐 | ₹13–32 | BYOK (worst hidden cost) |
+| **9278.io** | 🇮🇳 | **₹6.7–8.0** | All-inclusive, self-hosted |
+
+### 5.2 Verified plan pricing (official pages, June 2026)
+
+| Company | Plans | Notes |
+|---|---|---|
+| Bland AI | Free, Build $299/mo, Scale $499/mo, Enterprise | $0.11–0.14/min; "no provider pass-throughs" |
+| Retell AI | PAYG ($10 free credit), Enterprise | $0.07–0.31/min; +$8/concurrency, +$2/number |
+| Vapi | PAYG, Enterprise | $0.05 base BYOK → real ₹13–26 |
+| Synthflow | PAYG, Enterprise (10k+ min) | $0.15–0.24/min; white-label $2,000/mo |
+| Bolna 🇮🇳 | PAYG ($5 free), Pilots (12k min), Enterprise | 6¢ → 4.51¢/min (₹5.52 → ₹3.9) |
+
+### 5.3 Cloud-telephony incumbents (per-seat, not per-minute)
+
+| Platform | Base | Top | AI per-min |
+|---|---|---|---|
+| RingCentral RingEX | $20/user | Ultra $45/user | AI Receptionist ₹43/min overage |
+| CallHippo | $18/user | $42/user | +$10/user AI add-on |
+| Exotel 🇮🇳 | enterprise | annual contract | ₹8–15/min |
+| Gnani / Yellow.ai 🇮🇳 | enterprise only | 6-figure/yr | custom (high) |
+
+### 5.4 Real business scale (who you're up against)
+
+| Company | Funding | Customers | Call volume | Revenue |
+|---|---|---|---|---|
+| Vapi | $50M Series B, $500M valuation | Amazon Ring, Intuit, NY Life | 1B+ calls, 1–5M/day | — |
+| Bland AI | well-funded | 250+ enterprise | 1.2B+ calls | — |
+| Retell AI | $5.1M | 3,000+ businesses | 30M calls/mo | — |
+| Synthflow | $30M | mid-market | — | $1.1M, 72 staff |
+| **Bolna** 🇮🇳 | $6.3M seed (General Catalyst) | 1,050+ paying, 75% self-serve | 200k calls/day | ~$700K ARR |
+
+---
+
+## 6. Positioning
+
+> **"Managed, all-inclusive voice AI from ₹6.7/min — India-native pricing,
+> white-label ready, no BYOK surprises. Start free."**
+
+**Where you win:**
+- Cheaper than every global managed player (Bland, Retell, Synthflow).
+- All-inclusive — no Vapi/Synthflow BYOK invoice shock.
+- Self-hosted + white-label at India pricing (a B2B2C wedge Bolna under-serves).
+
+**Your toughest rival:** **Bolna** (₹5.5/min, $6.3M funded). They beat you on funnel +
+funding + brand, **not** price. Compete on: managed SLA, white-label, multi-LLM choice,
+predictable bundled pricing.
+
+**The honest truth:** Competitive pricing is now *table stakes*. Customers and Google
+traffic are won by **distribution** — free self-serve funnel, SEO/comparison pages, trust
+signals (logos, live call counter), and capital. See §8.
+
+---
+
+## 7. Infrastructure & Concurrency
+
+### 7.1 Current setup (single VPS — 4 vCPU / 15 GB RAM)
+
+All running on one Hostinger VPS:
+- LiveKit Server (`localhost:7880`)
+- LiveKit SIP gateway (`livekit-sip`)
+- Agent Worker (`run_agents.py`)
+- Behavior watcher, Dashboard, MCP extension, Redis
+
+### 7.2 Concurrency = simultaneous calls
+
+"12 concurrent" = 12 calls happening at the same instant (like 12 phone lines). It is **not**
+a daily/monthly cap. Each call = 1 LiveKit room + 1 agent session.
+
+The ceiling is set by 3 layers:
+1. **SIP trunk channels** — your provider's (Telnyx/Plivo) concurrent-channel allowance.
+2. **Agent worker capacity** — CPU/RAM per live session.
+3. **Plan enforcement** — per-tenant cap (`app/core/feature_gate.py`) = 3 / 12 / 40.
+
+### 7.3 Capacity by plan
+
+| Plan | Concurrent | Single VPS handles today? |
+|---|---|---|
+| Starter | 3 | ✅ Easily |
+| Growth | 12 | ✅ After memory bump (below) |
+| Scale | 40 | ❌ Needs +VPS workers + SIP channels |
+
+### 7.4 Change applied (2026-06-07)
+
+Agent worker `MemoryMax` raised **2 GB → 6 GB** live via
+`systemctl set-property livekit-agent.service MemoryMax=6G` — no restart, zero dropped
+calls. Repo template `deployment/livekit-agent.service` updated (CPUQuota 90%, MemoryMax 6G).
+This covers **Growth (12 concurrent)** with headroom.
+
+To deliver **Scale (40 concurrent)** later: add 2nd/3rd VPS worker (+₹2,599/mo each),
+confirm SIP provider allows 40+ channels, and verify `feature_gate` enforces per-tenant caps.
+
+### 7.5 MCP side — SIP dispatch rules
+
+Concurrency depends on the **dispatch rule type** (`create_dispatch_rule` in
+`mcp_extension.py`):
+- `individual` = each caller gets own room → **true concurrency** ✅
+- `direct` = all callers share one fixed room → **no independent concurrency** ⚠️
+
+**Current live rules (8):** 6 are `individual` (correct). **2 are `direct`:**
+`Meraj Inbound Rule` and `Meraj Inbound Rule2`. Decide if `direct` is intentional
+(shared/conference room) or should be switched to `individual` for concurrent calls.
+No code change needed — the MCP tool already supports `individual`.
+
+---
+
+## 8. Action Items / Roadmap
+
+**Pricing / billing**
+- [ ] Validate ₹4/min against real provider invoices.
+- [ ] Implement free trial (₹0 / 100 min / 14 days) — #1 conversion lever.
+- [ ] Enforce per-tenant concurrency caps in `feature_gate`.
+- [ ] Add per-minute margin multiplier so premium LLM/voice never erodes base margin.
+- [ ] Confirm the LiveKit $100 — is it removable (self-hosted) or mandatory?
+- [ ] Consider raising the number fee toward ₹500 (cost) to stop subsidizing ₹100/number,
+      especially on Scale (15 numbers = ₹1,500/mo subsidy per customer).
+
+**Infrastructure**
+- [x] Raised agent worker MemoryMax to 6 GB (Growth-ready).
+- [ ] Resolve the 2 `direct` Meraj dispatch rules.
+- [ ] Confirm SIP provider concurrent-channel allowance.
+- [ ] Plan 2nd VPS before selling Scale (40 concurrent).
+
+**Growth (the real differentiator)**
+- [ ] Build SEO comparison pages: "9278.io vs Bland/Retell/Bolna/Vapi", "X alternative".
+- [ ] Publish transparent **HTML** pricing (not images — Google can't read images).
+- [ ] Add interactive cost/pricing calculator (earns backlinks).
+- [ ] Target India long-tail: "AI calling Hindi", "voice AI Indian business", "free AI calling India".
+- [ ] Collect 5–10 named customer logos + live call counter for trust.
+
+---
+
+## Appendix — Sources
+
+Pricing verified June 2026 from official pages and reporting:
+Bland (bland.ai/pricing), Retell (retellai.com/pricing), Bolna (bolna.ai/pricing),
+Synthflow (synthflow.ai/pricing), ElevenLabs (elevenlabs.io/pricing/agents),
+Vapi $500M valuation (TechCrunch), Bolna $6.3M seed (TechCrunch / Inc42),
+RingCentral (ringcentral.com), CallHippo (callhippo.com/pricing),
+Caller Digital (India AI calling comparisons), Sarvam (sarvam.ai/api-pricing),
+Smallest.ai (smallest.ai/pricing).
+
+
+Generate ppt and docs

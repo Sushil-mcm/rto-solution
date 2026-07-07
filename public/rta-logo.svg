@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="RTA — Road and Transport Authority">
+  <title>RTA — Road &amp; Transport Authority</title>
+  <defs>
+    <style>
+      .navy { fill: #1C3F7C; }
+      .green { fill: #2E9E3F; }
+      .rta   { font-family: "Arial Black", Arial, "Helvetica Neue", Helvetica, sans-serif; font-weight: 900; }
+      .sub   { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-weight: 800; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+
+  <!-- Wordmark: R (navy) T (green) A (navy) -->
+  <text x="320" y="252" text-anchor="middle" font-size="250" class="rta">
+    <tspan class="navy">R</tspan><tspan class="green">T</tspan><tspan class="navy">A</tspan>
+  </text>
+
+  <!-- Green accent swoosh riding above the road -->
+  <path class="green" d="M92,286 C244,249 398,219 548,197 L548,205 C400,227 250,257 100,293 Z"/>
+
+  <!-- Road ribbon (tapers from wide near-end at lower-left to a narrow far-end) -->
+  <path fill="#363B42" d="M100,293 C250,257 400,227 548,205 L556,217 C410,241 262,273 70,320 Z"/>
+
+  <!-- Dashed centre line -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="butt"
+        stroke-dasharray="20 17" d="M88,306 C244,270 398,242 550,214"/>
+
+  <!-- Baseline rules -->
+  <rect class="green" x="48"  y="348" width="544" height="5" rx="2.5"/>
+  <rect class="green" x="48"  y="406" width="544" height="5" rx="2.5"/>
+
+  <!-- Sub-wordmark: ROAD (navy) & TRANSPORT (green) AUTHORITY (navy) -->
+  <text x="320" y="390" text-anchor="middle" font-size="34" class="sub"
+        textLength="540" lengthAdjust="spacingAndGlyphs">
+    <tspan class="navy">ROAD </tspan><tspan class="green">&amp; TRANSPORT </tspan><tspan class="navy">AUTHORITY</tspan>
+  </text>
+</svg>
